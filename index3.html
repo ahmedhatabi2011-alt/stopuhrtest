@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ahmeds Stopuhr</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #0a0a0a;
+      color: #ffea00;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      user-select: none;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-shadow: 0 0 10px #ffea00;
+      margin-bottom: 40px;
+    }
+
+    #stopwatch {
+      font-size: 5rem;
+      letter-spacing: 0.2em;
+      text-shadow: 0 0 15px #ffea00;
+      margin-bottom: 40px;
+      font-weight: bold;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    button {
+      background-color: #ffea00;
+      border: none;
+      color: #0a0a0a;
+      font-size: 1.5rem;
+      padding: 15px 60px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ffea00;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      font-weight: bold;
+      min-width: 150px;
+    }
+
+    button:hover {
+      background-color: #fff733;
+      box-shadow: 0 0 20px #fff733;
+    }
+  </style>
+</head>
+<body>
+  <h1>Ahmeds Stopuhr</h1>
+  <div id="stopwatch">00:00:00.00</div>
+  <button id="toggleBtn">Start</button>
+
+  <script>
+    let startTime = 0;
+    let elapsedTime = 0;
+    let timerInterval;
+    let running = false;
+
+    const stopwatch = document.getElementById('stopwatch');
+    const toggleBtn = document.getElementById('toggleBtn');
+
+    function timeToString(time) {
+      let diffInHrs = time / 3600000;
+      let hh = Math.floor(diffInHrs);
+
+      let diffInMin = (diffInHrs - hh) * 60;
+      let mm = Math.floor(diffInMin);
+
+      let diffInSec = (diffInMin - mm) * 60;
+      let ss = Math.floor(diffInSec);
+
+      let diffInMs = (diffInSec - ss) * 100;
+      let ms = Math.floor(diffInMs);
+
+      let formattedHH = hh.toString().padStart(2, "0");
+      let formattedMM = mm.toString().padStart(2, "0");
+      let formattedSS = ss.toString().padStart(2, "0");
+      let formattedMS = ms.toString().padStart(2, "0");
+
+      return `${formattedHH}:${formattedMM}:${formattedSS}.${formattedMS}`;
+    }
+
+    function start() {
+      startTime = Date.now() - elapsedTime;
+      timerInterval = setInterval(() => {
+        elapsedTime = Date.now() - startTime;
+        stopwatch.textContent = timeToString(elapsedTime);
+      }, 10);
+      toggleBtn.textContent = "Aus";
+      running = true;
+    }
+
+    function stop() {
+      clearInterval(timerInterval);
+      toggleBtn.textContent = "Start";
+      running = false;
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      if (!running) {
+        start();
+      } else {
+        stop();
+      }
+    });
+  </script>
+</body>
+</html>
